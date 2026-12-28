@@ -7,7 +7,14 @@ try { const stored=JSON.parse(localStorage.getItem("ji-v2-tracker") || "{}"); if
 function element(tag, text, className){const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(className)el.className=className;return el}
 function age(date){const time=Date.parse(date);return Number.isFinite(time)?(Date.now()-time)/HOUR:Infinity}
 function dateText(date){const d=new Date(date);return date&&Number.isFinite(d.getTime())?new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(d)+" IST":"Unknown"}
-function sourceLabel(s){return {greenhouse:"Greenhouse",lever:"Lever",ashby:"Ashby",himalayas:"Himalayas"}[s]||s}
+function sourceLabel(s){return {greenhouse:"Greenhouse",lever:"Lever",ashby:"Ashby",himalayas:"Himalayas",hn_yc:"YC startups (HN)",jooble:"Jooble India"}[s]||s}
+function updateExternalSearch(){
+  const titles={"Data engineering":"data engineer","Backend engineering":"backend engineer","Software engineering":"software engineer","Analytics engineering":"analytics engineer","Data analysis":"data analyst"};
+  const q=titles[$("role").value]||"data engineer";
+  $("searchNaukri").href="https://www.naukri.com/"+q.replaceAll(" ","-")+"-jobs";
+  $("searchLinkedIn").href="https://www.linkedin.com/jobs/search/?"+new URLSearchParams({keywords:q,location:"India",f_TPR:"r86400"});
+  $("searchIndeed").href="https://in.indeed.com/jobs?"+new URLSearchParams({q,l:"India",fromage:"1"});
+}
 function eligible(j){return j.eligibility==="India"||j.eligibility==="Remote India"}
 function knownWithin(date,h){let a=age(date);return a>=-0.1&&a<=h}
 function freshnessRank(j){if(knownWithin(j.published_at,24))return 0;if(knownWithin(j.published_at,72))return 1;if(knownWithin(j.updated_at,24))return 2;if(!j.baseline&&knownWithin(j.first_seen_at,24))return 3;if(knownWithin(j.published_at,168))return 4;return 5}
@@ -86,8 +93,8 @@ async function load(){
     if(!snapshot)$("list").replaceChildren(element("p","No data published yet.","empty"));
   }finally{$("refresh").disabled=false}
 }
-for(const id of ["q","role","geo","fresh","source","tracking","sort"])$(id).addEventListener(id==="q"?"input":"change",()=>{currentPage=1;render()});
-$("clear").addEventListener("click",()=>{for(const id of ["q","role","fresh","source"])$(id).value="";$("geo").value="eligible";$("tracking").value="unapplied";$("sort").value="recent";currentPage=1;render()});
+for(const id of ["q","role","geo","fresh","source","tracking","sort"])$(id).addEventListener(id==="q"?"input":"change",()=>{currentPage=1;updateExternalSearch();render()});
+$("clear").addEventListener("click",()=>{for(const id of ["q","role","fresh","source"])$(id).value="";$("geo").value="eligible";$("tracking").value="unapplied";$("sort").value="recent";currentPage=1;updateExternalSearch();render()});
 $("prev").addEventListener("click",()=>{currentPage--;render()});$("next").addEventListener("click",()=>{currentPage++;render()});
 $("viewJobs").addEventListener("click",()=>{tab="jobs";render()});$("viewHealth").addEventListener("click",()=>{tab="health";render()});$("refresh").addEventListener("click",load);
 load();

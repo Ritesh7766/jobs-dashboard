@@ -23,6 +23,14 @@
     <div class="metric"><span>Backend engineering</span><strong id="backend">—</strong></div>
     <div class="metric"><span>Last published &lt;24h</span><strong id="recent">—</strong></div>
   </section>
+  <nav class="external-search" aria-label="Search other job sites">
+    <strong>More job searches</strong>
+    <a id="searchNaukri" href="https://www.naukri.com/data-engineer-jobs" target="_blank" rel="noopener noreferrer">Naukri</a>
+    <a href="https://www.ycombinator.com/jobs/role/software-engineer/india" target="_blank" rel="noopener noreferrer">YC India</a>
+    <a id="searchLinkedIn" href="https://www.linkedin.com/jobs/search/?keywords=Data%20Engineer&amp;location=India&amp;f_TPR=r86400" target="_blank" rel="noopener noreferrer">LinkedIn (24h)</a>
+    <a id="searchIndeed" href="https://in.indeed.com/jobs?q=data+engineer&amp;l=India&amp;fromage=1" target="_blank" rel="noopener noreferrer">Indeed (24h)</a>
+    <span class="small">Open the job board directly</span>
+  </nav>
   <div class="workspace">
     <aside class="filters">
       <h2>Filters</h2>
@@ -35,7 +43,7 @@
       <label for="fresh">Date evidence</label>
       <select id="fresh"><option value="">Any date</option><option value="24">Last published &lt;24h</option><option value="72">Last published &lt;72h</option><option value="168">Last published &lt;7d</option><option value="discovered">Newly discovered (not baseline)</option><option value="updated">Updated &lt;24h</option><option value="unknown">Publication unknown</option></select>
       <label for="source">Source</label>
-      <select id="source"><option value="">All sources</option><option>greenhouse</option><option>lever</option><option>ashby</option><option>himalayas</option></select>
+      <select id="source"><option value="">All sources</option><option>greenhouse</option><option>lever</option><option>ashby</option><option value="himalayas">Himalayas</option><option value="hn_yc">YC startups (HN)</option><option value="jooble">Jooble India</option></select>
       <label for="tracking">My tracker</label>
       <select id="tracking"><option value="unapplied">Not applied / saved</option><option value="all">All statuses</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="skipped">Skipped</option></select>
       <label for="sort">Sort by</label>
@@ -50,7 +58,7 @@
       <div class="pagination" id="pagination" hidden><button id="prev" class="secondary">Previous</button><span id="page"></span><button id="next" class="secondary">Next</button></div>
     </section>
   </div>
-  <footer>Public ATS listings. Dates reflect provider evidence, not an estimate of when a role first opened. Match scores are heuristics, not hiring probabilities.</footer>
+  <footer>Public career boards, YC job ads and optional Jooble search. Dates reflect provider evidence, not an estimate of when a role first opened. Match scores are heuristics, not hiring probabilities.</footer>
 </main>
 </body>
 </html>
