@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Job Intelligence</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell brandbar">
+    <div><span class="eyebrow">JOB INTELLIGENCE</span><h1>Find your next role.</h1></div>
+    <div class="right"><div id="connection" class="status">Loading snapshot…</div><button id="refresh" class="secondary">Refresh data</button></div>
+  </div>
+</header>
+<main class="shell">
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section class="stats" aria-label="Overview">
+    <div class="metric"><span>India &amp; remote India</span><strong id="eligible">—</strong></div>
+    <div class="metric"><span>Data engineering</span><strong id="dataEng">—</strong></div>
+    <div class="metric"><span>Backend engineering</span><strong id="backend">—</strong></div>
+    <div class="metric"><span>Last published &lt;24h</span><strong id="recent">—</strong></div>
+  </section>
+  <div class="workspace">
+    <aside class="filters">
+      <h2>Filters</h2>
+      <label for="q">Search</label>
+      <input id="q" type="search" placeholder="Title, skill, company, location">
+      <label for="role">Role</label>
+      <select id="role"><option value="">All roles</option><option>Data engineering</option><option>Backend engineering</option><option>Software engineering</option><option>Analytics engineering</option><option>Data analysis</option></select>
+      <label for="geo">Location eligibility</label>
+      <select id="geo"><option value="eligible">India &amp; remote India</option><option>India</option><option>Remote India</option><option>Review</option><option value="all">All exported roles</option></select>
+      <label for="fresh">Date evidence</label>
+      <select id="fresh"><option value="">Any date</option><option value="24">Last published &lt;24h</option><option value="72">Last published &lt;72h</option><option value="168">Last published &lt;7d</option><option value="discovered">Newly discovered (not baseline)</option><option value="updated">Updated &lt;24h</option><option value="unknown">Publication unknown</option></select>
+      <label for="source">Source</label>
+      <select id="source"><option value="">All sources</option><option>greenhouse</option><option>lever</option><option>ashby</option><option>himalayas</option></select>
+      <label for="tracking">My tracker</label>
+      <select id="tracking"><option value="unapplied">Not applied / saved</option><option value="all">All statuses</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="skipped">Skipped</option></select>
+      <label for="sort">Sort by</label>
+      <select id="sort"><option value="recent">Date evidence, then score</option><option value="score">Profile match</option><option value="observed">Most recently seen</option></select>
+      <button id="clear" class="secondary wide">Reset filters</button>
+      <p class="small">Tracker status is private to this browser. No personal tracker data is published.</p>
+    </aside>
+    <section class="results">
+      <div class="results-head"><div><h2>Open listings</h2><span id="count" class="muted">Waiting for data</span></div><div class="segmented" aria-label="Listing view"><button id="viewJobs" class="active">Jobs</button><button id="viewHealth">Source health</button></div></div>
+      <div id="list" aria-live="polite"></div>
+      <div id="health" hidden></div>
+      <div class="pagination" id="pagination" hidden><button id="prev" class="secondary">Previous</button><span id="page"></span><button id="next" class="secondary">Next</button></div>
+    </section>
+  </div>
+  <footer>Public ATS listings. Dates reflect provider evidence, not an estimate of when a role first opened. Match scores are heuristics, not hiring probabilities.</footer>
+</main>
+</body>
+</html>
